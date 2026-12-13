@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101218">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Party Controller</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/joinstick/pad.css">
+<script type="module" src="/joinstick/pad.js"></script>
+</head>
+<body>
+<main id="pad" hidden>
+  <header class="bar">
+    <div class="side">
+      <span id="slot" class="slot"></span>
+      <button id="title" class="title title-btn" type="button" title="Tap to rename"></button>
+    </div>
+    <div id="system" class="system"></div>
+    <div class="side end">
+      <span id="code" class="code"></span>
+      <button id="leave" class="leave" type="button">Hold to leave</button>
+    </div>
+  </header>
+  <div id="banner" class="banner" hidden>
+    <strong id="banner-title"></strong>
+    <span id="banner-sub"></span>
+  </div>
+  <section id="quiz-choices" class="quiz-choices" hidden>
+    <p id="quiz-question" class="quiz-question"></p>
+    <div id="quiz-grid" class="quiz-grid"></div>
+    <p id="quiz-status" class="quiz-status"></p>
+  </section>
+  <div id="hero" class="hero" aria-hidden="true"></div>
+  <div id="controls" class="controls">
+    <div id="stick" class="dpad" aria-hidden="true">
+      <i class="hub"></i><i class="arm up"></i><i class="arm right"></i><i class="arm down"></i><i class="arm left"></i>
+    </div>
+    <div id="buttons" class="buttons"></div>
+  </div>
+</main>
+<!-- iOS haptic fallback, see buzz() in pad.js -->
+<label id="haptic" aria-hidden="true" hidden><input type="checkbox" switch tabindex="-1"></label>
+
+<section id="screen" class="screen">
+  <h1 id="screen-title">Connecting…</h1>
+  <p id="screen-text"></p>
+  <div id="screen-actions" class="actions"></div>
+</section>
+
+<form id="join-card" class="screen join-card" hidden>
+  <div class="join-badge">🎮 PARTY CONSOLE</div>
+  <h1>Ready to Play?</h1>
+  <p id="join-room-pill" class="room-pill"></p>
+  <label>Your nickname
+    <input id="join-name" name="name" maxlength="16" autocomplete="nickname" autocorrect="off" spellcheck="false" placeholder="Your name">
+  </label>
+  <button class="primary join-btn" type="submit">JOIN GAME</button>
+  <p class="join-tip">Tip: Turn your phone sideways for arcade games.</p>
+</form>
+
+<form id="rename-modal" class="screen rename-modal" hidden>
+  <h1>Change Name</h1>
+  <label>Nickname
+    <input id="rename-input" name="name" maxlength="16" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="actions">
+    <button id="rename-cancel" type="button" class="secondary">Cancel</button>
+    <button type="submit" class="primary">Save</button>
+  </div>
+</form>
+
+<form id="form" class="screen" hidden>
+  <div class="join-badge">🎮 PARTY CONSOLE</div>
+  <h1>Join a game</h1>
+  <p>Type the 4-letter code shown on the TV screen.</p>
+  <label>Room code
+    <input name="room" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required pattern="[A-Za-z]{4}" placeholder="KQZX">
+  </label>
+  <label>Your nickname
+    <input name="name" maxlength="16" autocomplete="nickname" placeholder="Optional">
+  </label>
+  <label>Player slot (optional)
+    <input name="slot" type="number" inputmode="numeric" min="1" max="10" placeholder="Any free (1-10)">
+  </label>
+  <button class="primary">Join</button>
+</form>
+</body>
+</html>

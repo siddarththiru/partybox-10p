@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartyBox — 10-Player Phone Party Console</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<!-- LOBBY VIEW -->
+<div id="lobby-view" class="lobby-view">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🎄</span>
+      <div>
+        <h1>PARTYBOX</h1>
+        <p class="subtitle">Free Local Party Console · Up to 10 Phones</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-standings" class="pill-btn gold" type="button" title="Overall Party Leaderboard">🏆 <span id="top-leader">Standings</span></button>
+      <button id="btn-bots" class="pill-btn active" type="button" title="Fill empty slots with AI bots (B)">🤖 Bots: ON</button>
+      <button id="btn-snow" class="pill-btn active" type="button" title="Toggle festive snow">❄️ Snow</button>
+      <button id="btn-sound" class="pill-btn active" type="button" title="Toggle sound effects (M)">🔊 Sound</button>
+      <button id="btn-fs" class="pill-btn" type="button" title="Fullscreen TV mode (F)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="lobby-main">
+    <section class="shelf-col">
+      <div class="section-head">
+        <h2>Choose a Game</h2>
+        <span class="hint-chip">TV: Click / Arrows · Phone P1: D-pad + PLAY</span>
+      </div>
+      <div id="game-grid" class="game-grid"></div>
+      <div class="launch-bar">
+        <div class="launch-info">
+          <div class="launch-title-row">
+            <strong id="sel-title">Paint Party</strong>
+            <span id="sel-meta" class="meta-badge"></span>
+          </div>
+          <p id="sel-desc"></p>
+          <div id="sel-options" class="sel-options"></div>
+        </div>
+        <button id="btn-play" class="play-btn" type="button">▶ PLAY NOW</button>
+      </div>
+    </section>
+
+    <aside class="qr-col">
+      <div class="qr-card">
+        <div class="qr-badge">SCAN WITH YOUR PHONE</div>
+        <div class="qr-frame">
+          <img id="qr-img" alt="QR code to join room">
+        </div>
+        <div class="room-code-box">
+          <span class="room-code-label">ROOM CODE</span>
+          <strong id="room-code">····</strong>
+        </div>
+        <p id="join-url" class="join-url">Starting room…</p>
+        <div id="ip-picker-wrap" class="ip-picker-wrap" hidden>
+          <label for="ip-picker">Wi-Fi address:</label>
+          <select id="ip-picker"></select>
+        </div>
+        <div class="qr-footer">
+          <span id="player-count-label">0 / 10 Phones Connected</span>
+          <small>Same Wi-Fi · No app needed · Keyboard works as P1</small>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="roster-strip" aria-label="Connected players">
+    <div id="roster-slots" class="roster-slots"></div>
+  </footer>
+</div>
+
+<!-- GAMEPLAY VIEW -->
+<div id="game-view" class="game-view" hidden>
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <div id="game-overlay" class="game-overlay" hidden></div>
+
+  <header class="game-hud">
+    <div class="hud-left">
+      <button id="btn-back-lobby" class="hud-btn" type="button">← Lobby</button>
+      <span id="hud-game-title" class="hud-title"></span>
+    </div>
+    <div id="hud-center" class="hud-center"></div>
+    <div class="hud-right">
+      <button id="btn-hud-sound" class="hud-btn" type="button" title="Toggle Sound">🔊</button>
+      <button id="btn-hud-qr" class="hud-btn" type="button" title="Toggle Join QR">QR</button>
+    </div>
+  </header>
+
+  <div id="hud-scores" class="hud-scores"></div>
+
+  <div id="mini-qr" class="mini-qr">
+    <img id="mini-qr-img" alt="Join QR">
+    <span id="mini-qr-code"></span>
+  </div>
+</div>
+
+<!-- PODIUM / RESULTS MODAL -->
+<div id="podium-modal" class="modal-backdrop" hidden>
+  <div class="podium-card">
+    <div class="podium-head">
+      <span id="podium-game-badge" class="meta-badge"></span>
+      <h2 id="podium-headline">Round Complete!</h2>
+    </div>
+    <div id="podium-top3" class="podium-top3"></div>
+    <div id="podium-rest" class="podium-rest"></div>
+    <div class="podium-actions">
+      <button id="btn-rematch" class="play-btn" type="button">🔄 Play Again</button>
+      <button id="btn-next-game" class="pill-btn big" type="button">🎲 Next Game</button>
+      <button id="btn-podium-lobby" class="pill-btn big" type="button">🏠 Lobby</button>
+    </div>
+  </div>
+</div>
+
+<!-- OVERALL STANDINGS MODAL -->
+<div id="standings-modal" class="modal-backdrop" hidden>
+  <div class="podium-card standings-card">
+    <div class="podium-head">
+      <span class="meta-badge">PARTY TROPHIES</span>
+      <h2>Overall Leaderboard</h2>
+    </div>
+    <div id="standings-list" class="standings-list"></div>
+    <div class="podium-actions">
+      <button id="btn-reset-standings" class="pill-btn" type="button">Reset Trophies</button>
+      <button id="btn-close-standings" class="play-btn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/hub.js"></script>
+</body>
+</html>

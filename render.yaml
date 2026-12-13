@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: partybox-10p
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node src/cli.js --static ./app
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLIENT_IP_HEADER
+        value: x-forwarded-for
